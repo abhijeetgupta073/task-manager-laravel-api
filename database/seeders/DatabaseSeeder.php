@@ -23,13 +23,13 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Production seed credentials must be configured.');
         }
 
-        $admin = User::updateOrCreate(['email' => $adminEmail], [
+        $admin = User::firstOrCreate(['email' => $adminEmail], [
             'name' => 'Admin User',
             'password' => Hash::make($adminPassword),
             'role' => 'admin',
         ]);
 
-        $user = User::updateOrCreate(['email' => $userEmail], [
+        $user = User::firstOrCreate(['email' => $userEmail], [
             'name' => 'Developer User',
             'password' => Hash::make($userPassword),
             'role' => 'user',
